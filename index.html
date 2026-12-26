@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Fence planner · Field Notes</title>
+  <meta name="description" content="A working example of a local-only fence project planner. Pick a style, compare profiles and check the project brief.">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./geometry.js"></script>
+  <script defer src="./planner.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="./"><svg width="28" height="27" viewBox="0 0 28 27" aria-hidden="true"><path fill="currentColor" d="M1 26V7l4-4 4 4v19zm9 0V4l4-4 4 4v22zm9 0V7l4-4 4 4v19z"/></svg>Field Notes</a><span>Interactive example <b aria-hidden="true">/</b> 01</span></header>
+  <main>
+    <div class="intro"><h1>Plan your fence.</h1><p>Try a few options and build a short project brief. <br>Everything stays in this tab.</p></div>
+    <div class="work">
+      <section class="drawing" aria-label="Style preview">
+        <div id="scene"></div>
+        <div class="caption"><div><span>Style preview</span><h2 id="type">Privacy</h2></div><p id="about">A solid screen for a more secluded yard.</p></div>
+      </section>
+      <section class="controls" aria-label="Project details">
+        <fieldset><legend>Fence style</legend>
+          <div class="styles">
+            <label><input type="radio" name="style" value="privacy" checked><span>Privacy</span></label>
+            <label><input type="radio" name="style" value="picket"><span>Picket</span></label>
+            <label><input type="radio" name="style" value="rail"><span>Post &amp; rail</span></label>
+          </div>
+        </fieldset>
+        <div class="pair">
+          <div>
+            <label for="length">Approx. length</label>
+            <div class="number"><input id="length" type="text" inputmode="decimal" autocomplete="off" maxlength="10" placeholder="Unknown" aria-describedby="lengthhelp error"><span>ft</span></div>
+          </div>
+          <div><label for="gates">Gates</label><select id="gates"><option value="">Not sure</option><option value="0">None</option><option value="1">1 gate</option><option value="2">2 gates</option><option value="3+">3 or more</option></select></div>
+        </div>
+        <p id="lengthhelp">No measurements yet? Leave length blank.</p>
+        <p role="alert" id="error" hidden></p>
+        <fieldset><legend>Existing fence</legend>
+          <div class="styles" id="existing">
+            <label><input type="radio" name="removal" value="remove"><span>Remove it</span></label>
+            <label><input type="radio" name="removal" value="none"><span>None</span></label>
+            <label><input type="radio" name="removal" value="maybe" checked><span>Not sure</span></label>
+          </div>
+        </fieldset>
+        <button type="button" id="review">Review project brief <span aria-hidden="true">→</span></button>
+        <div id="result" hidden tabindex="-1" aria-labelledby="summary-heading" role="region"><h2 id="summary-heading">Your project brief</h2><p id="summary"></p><button id="copy" type="button">Copy brief</button><span role="status" id="notice"></span></div>
+      </section>
+    </div>
+    <noscript>Enable JavaScript to preview the fence profiles and prepare the brief.</noscript>
+  </main>
+  <footer><span>Independent UI study · Illustrations are schematic.</span><span>No request is sent or saved.</span></footer>
+</body>
+</html>
